@@ -84,6 +84,10 @@ By default, only your **default** Lovelace dashboard is mirrored. If you use
 several dashboards and want all of them, set `include_extra_dashboards: true`
 under `homeassistant:` in `config.yaml`.
 
+If Home Assistant doesn't return any views — for example when the default
+dashboard is auto-generated and no Lovelace config was ever saved —
+hastty falls back to a single "All entities" view listing every entity.
+
 ## Run
 
 ```bash
