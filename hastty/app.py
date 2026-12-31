@@ -172,6 +172,13 @@ class HasttyApp(App):
                     v.title = f"{dash.get('title', url_path)} / {v.title}"
                     self.views.append(v)
 
+        if not self.views and self.states:
+            # The default dashboard can be entirely auto-generated (no stored
+            # Lovelace config at all), in which case HA has no views to return.
+            # Show every entity rather than an empty "No view" screen.
+            log.warning("No Lovelace views found — falling back to a view of all entities")
+            self.views = [ViewDef(title="All entities", path="all", entity_ids=sorted(self.states))]
+
         await self._render_views()
         self.sub_title = f"{self.config_.base_url} — {len(self.views)} view(s), {len(self.states)} entities"
 
